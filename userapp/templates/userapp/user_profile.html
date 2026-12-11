@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center><h1>User Profile</h1></center>
+    <h1>Username: {{ user_data.user.username }}</h1>
+    <h2>Email: {{ user_data.user.email }}</h2>
+    <h2>Phone: {{ user_data.user.phone }}</h2>
+    <img src="{{ user_data.profile_pic.url }}" alt="Profile Picture" width="200" height="200">
+    <h3>City: {{ user_data.city }}</h3>
+    <h3>Pincode: {{ user_data.pincode }}</h3>
+    <h3>State: {{ user_data.state }}</h3>
+    <h3>Country: {{ user_data.country }}</h3>
+    <p><b>Address:</b> {{ user_data.address }}</p>
+    <h3>Aadhar Number: {{ user_data.aadhar_no }}</h3>
+    <img src="{{ user_data.aadhar_image.url }}" alt="Aadhar Image" width="200" height="200">
+</body>
+</html>

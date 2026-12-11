@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center><h1>Post Notice</h1></center>
+<center>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" placeholder="Enter title" required name="title"> <br>
+
+    <textarea name="description" placeholder="Enter description" required></textarea> <br>
+
+    <button>Post Notice</button>
+
+  </form>
+</center>
+{% for notice in notices %}
+    <div>
+    <h2>Title: {{ notice.title }}</h2>
+    <p><b>Description: {{ notice.description }}</b></p>
+    <p><b>Date</b>: {{ notice.created_at }}</p>
+        <button>Delete</button>
+  </div>
+{% endfor %}
+</body>
+</html>
+      

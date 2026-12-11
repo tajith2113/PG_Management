@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+  /* Global Netflix Styling */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    background-color: #141414; /* Netflix dark background */
+    color: #ffffff;
+    min-height: 100vh;
+  }
+
+  /* Netflix Header / Navbar */
+  .netflix-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #000000;
+    border-bottom: 2px solid #222;
+  }
+
+  /* Netflix Card Container */
+  .netflix-card {
+    background-color: #1f1f1f;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    transition: transform 0.3s ease;
+  }
+
+  .netflix-card:hover {
+    transform: scale(1.03);
+  }
+
+  /* Netflix Input Fields */
+  .netflix-input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #333333;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .netflix-input:focus {
+    background-color: #454545;
+    border-color: #E50914; /* Netflix Red Accent */
+  }
+
+  .netflix-input::placeholder {
+    color: #8c8c8c;
+  }
+
+  /* Netflix Red Button */
+  .netflix-btn {
+    background-color: #E50914; /* Signature Netflix Red */
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .netflix-btn:hover {
+    background-color: #b20710;
+  }
+</style>
+</head>
+<body>
+  <center><h1>Update Profile</h1></center>
+  <center>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="text" placeholder="Enter city" required name="city"> <br>
+      <input type="text" placeholder="Pincode" required name="pincode"> <br>
+      <input type="text" name="state" placeholder="Enter state" required> <br>
+      <input type="text" placeholder="Enter country" required name="country"> <br>
+      <textarea name="address" placeholder="Enter address" required></textarea>
+      <textarea name="bio" placeholder="Enter Bio" required></textarea> <br>
+      <input type="text" name="aadhar_no" placeholder="Enter Aadhar number" required> <br>
+      <input type="file" required name="aadhar_image"> <br>
+      <input type="file" required name="profile_pic"> <br>
+      <button>Update</button>
+    </form>
+  </center>
+</body>
+</html>

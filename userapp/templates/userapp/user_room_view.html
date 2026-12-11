@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Room Details</h1>
+    <img src="{{ room.room_image.url }}" alt="Room Image" width="200" height="200">
+    <h2>Room No: {{ room.room_no }}</h2>
+    <h3>Floor No: {{ room.floor}}</h3>
+    <h3>Room Type: {{ room.room_type }}</h3>
+    <h3>Number of Beds: {{ room.total_beds }}</h3>
+    <h3>Monthly Rent: {{ room.monthly_rent }}</h3>
+     <h2>Available Beds</h2>
+    {% for i in beds %}
+    <h3>Bed Number : {{i.bed_no}}</h3>
+        {% if i.status == "Available" %}
+          <form method = "post" action="{% url 'book_room_link' room.id i.id %}">
+            {% csrf_token %}
+            <button>Book Now</button>
+          </form>
+        {% else %}
+          <button>Not Available</button>
+        {% endif %}
+    {% empty %}
+    <p>No available beds found in this rooms.</p> 
+    {% endfor %}
+        
+       
+</body>
+</html>

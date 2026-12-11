@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+      padding: 0; margin: 0;
+      box-sizing: border-box;
+    }
+    .navbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 75px;
+      width: 100%;
+      background-color: blueviolet;
+      color: white;
+      padding: 0 20px;
+    }
+    #left a {
+      display: inline-block;
+    }
+    .navbar-logo {
+      height: 50px;       
+      width: 50px;        
+      object-fit: cover; 
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .navbar-logo:hover {
+      transform: scale(1.05); 
+    }
+   
+
+    .right{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      width: 50%;
+    }
+    .right h2, .right a {
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+      text-decoration: none;
+      color: white;
+    }
+    .right h2:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+    .container{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .rooms{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      flex-direction: column;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+      padding: 15px;
+      background-color: white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .rooms:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(138, 43, 226, 0.25);
+    }
+    .rooms img {
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .rooms button{
+      height: 35px;
+      background-color: blueviolet;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      border: none;
+      padding: 5px;
+      width: 100px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .rooms button:hover {
+      background-color: darkviolet;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar" id="Navbar">
+    <div id="left">
+      <a href="#">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwjNEMYsKLvM4PALxi5_edtCK6PTD0rTDBGY06K5YYoQ&s=10" alt="Logo" class="navbar-logo">
+      </a>
+    </div>
+    <div class="right">
+      <h2>View Fees</h2>
+      <h2>View Notice</h2>
+      <h2>View Food</h2>
+      <a href="{% url 'user_profile_link' %}"><h2>Profile</h2></a>
+    </div>
+  </div>
+
+  <center><h1 style="margin-top: 20px;">Welcome, {{username}}</h1></center>
+
+  <div class="container">
+    {% for i in rooms %}
+      <!-- Skips the 4th and 5th items -->
+      {% if forloop.counter != 4 and forloop.counter != 5 %}
+      <div class="rooms">
+        <img src="{{i.room_image.url}}" height="250px" width="250px" alt="Room Image">
+        <a href="{% url 'user_room_view_link' i.id %}">
+          <button>View Room</button>
+        </a>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</body>
+</html>
